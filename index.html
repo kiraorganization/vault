@@ -1050,14 +1050,29 @@ function sorter() {
   }
 }
 
+const AR_CLASS = {
+  'ا': '[اأإآٱ]', 'أ': '[اأإآٱ]', 'إ': '[اأإآٱ]', 'آ': '[اأإآٱ]',
+  'ه': '[هة]', 'ة': '[هة]', 'ي': '[يىئ]', 'ى': '[يى]', 'ئ': '[ئي]',
+  'و': '[وؤ]', 'ؤ': '[وؤ]', 'ك': '[كک]', 'ی': '[يى]'
+};
+
+function tokenRegExp(t) {
+  let out = '';
+  for (const ch of t) {
+    if (AR_CLASS[ch]) out += AR_CLASS[ch];
+    else out += ch.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  }
+  return out;
+}
+
 function highlight(text, q) {
   const safe = esc(text);
-  const tokens = norm(q).split(' ').filter(t => t.length > 1);
+  const tokens = String(q || '').trim().split(/\s+/).filter(t => t.length > 1);
   if (!tokens.length) return safe;
   let out = safe;
   for (const t of tokens) {
-    const escT = esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    try { out = out.replace(new RegExp('(' + escT + ')', 'gi'), '<mark>$1</mark>'); } catch (e) { }
+    const bare = t.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+    try { out = out.replace(new RegExp('(' + tokenRegExp(bare) + ')', 'gi'), '<mark>$1</mark>'); } catch (e) { }
   }
   return out;
 }
