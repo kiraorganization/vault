@@ -233,10 +233,10 @@ select.mini:focus{outline:none;border-color:rgba(139,92,255,.55)}
 .drawer{
   position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,94vw);z-index:60;
   background:linear-gradient(180deg,#12101f,#0b0913);border-inline-start:1px solid var(--line);
-  box-shadow:-30px 0 70px rgba(0,0,0,.6);transform:translateX(-104%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+  box-shadow:-30px 0 70px rgba(0,0,0,.6);transform:translateX(104%);transition:transform .26s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column;
 }
-[dir="rtl"] .drawer{transform:translateX(104%)}
+[dir="rtl"] .drawer{transform:translateX(-104%)}
 .drawer.open{transform:translateX(0)!important}
 .drawer-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
 .drawer-head h3{margin:0;font-size:14px;flex:1;word-break:break-word}
@@ -285,7 +285,7 @@ select.mini:focus{outline:none;border-color:rgba(139,92,255,.55)}
 .drop-box p{margin:0;color:var(--muted);font-size:12.5px}
 
 /* ---------- toasts ---------- */
-.toasts{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center}
 .toast{
   display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;font-size:12.5px;
   background:rgba(20,17,34,.96);border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.55);
@@ -316,7 +316,7 @@ mark{background:rgba(255,180,84,.28);color:#ffe6bd;border-radius:3px;padding:0 1
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .sidebar{position:fixed;inset-inline-start:0;top:0;height:100dvh;width:264px;z-index:70;transform:translateX(102%);transition:transform .24s}
-  [dir="rtl"] .sidebar{transform:translateX(102%)}
+  [dir="rtl"] .sidebar{transform:translateX(-102%)}
   .sidebar.open{transform:translateX(0)!important}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .content{padding:14px}
