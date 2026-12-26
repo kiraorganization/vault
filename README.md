@@ -34,3 +34,5 @@ python3 -m http.server 8080
 ## البنية
 
 ملف واحد `index.html` يحتوي الواجهة والأنماط والمنطق كاملاً، بدون أي مكتبة خارجية أو طلب شبكة.
+
+الموقع: https://kiraorganization.github.io/vault/
